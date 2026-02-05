@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Fundacja Europejska Kuźnia Kultury i Rozwoju - wspieramy rozwój nauki, kultury i współpracy międzypokoleniowej">
+    <title>{% block title %}EKKIR - Fundacja Europejska Kuźnia Kultury i Rozwoju{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/ico.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Sliding Background Images -->
+    <div class="background-slider">
+        <img src="{{ url_for('static', filename='images/a1.jpg') }}" alt="EKKIR Background 1">
+        <img src="{{ url_for('static', filename='images/a2.jpg') }}" alt="EKKIR Background 2">
+        <img src="{{ url_for('static', filename='images/a3.jpg') }}" alt="EKKIR Background 3">
+        <img src="{{ url_for('static', filename='images/a4.jpg') }}" alt="EKKIR Background 4">
+        <img src="{{ url_for('static', filename='images/a5.jpg') }}" alt="EKKIR Background 5">
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="EKKIR Logo">
+                <span class="logo-text">EKKIR</span>
+            </div>
+            <nav>
+                <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">O nas</a>
+                <a href="{{ url_for('wspolpraca') }}"
+                    class="{% if request.endpoint == 'wspolpraca' %}active{% endif %}">Współpraca</a>
+                <a href="{{ url_for('wydarzenia') }}"
+                    class="{% if request.endpoint == 'wydarzenia' %}active{% endif %}">Wydarzenia zrealizowane</a>
+                <a href="{{ url_for('zespoly') }}"
+                    class="{% if request.endpoint == 'zespoly' %}active{% endif %}">Zespoły</a>
+                <a href="{{ url_for('eksperci') }}"
+                    class="{% if request.endpoint == 'eksperci' %}active{% endif %}">Nasi eksperci</a>
+                <a href="{{ url_for('publikacje') }}"
+                    class="{% if request.endpoint == 'publikacje' %}active{% endif %}">Publikacje</a>
+                <a href="{{ url_for('kontakt') }}"
+                    class="{% if request.endpoint == 'kontakt' %}active{% endif %}">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2015-2026 Fundacja Europejska Kuźnia Kultury i Rozwoju. Wszystkie prawa zastrzeżone.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

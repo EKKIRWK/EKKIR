@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Wydarzenia zrealizowane - EKKIR{% endblock %}
+
+{% block content %}
+<!-- Conference-specific background -->
+<style>
+    .background-slider img {
+        display: none !important;
+    }
+
+    .background-slider::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{{ url_for('static', filename='images/k1.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        animation: conferenceSlide 15s infinite;
+    }
+
+    .background-slider::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{{ url_for('static', filename='images/k2.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        animation: conferenceSlide 15s infinite 5s;
+    }
+
+    @keyframes conferenceSlide {
+
+        0%,
+        33%,
+        100% {
+            opacity: 0;
+        }
+
+        5%,
+        28% {
+            opacity: 0.4;
+        }
+    }
+</style>
+
+<div class="hero">
+    <h1>Wydarzenia Zrealizowane</h1>
+    <p>Nasze najważniejsze osiągnięcia i zrealizowane projekty</p>
+</div>
+
+<div class="card">
+    <h2>I Ogólnopolska Międzypokoleniowa Konferencja Naukowa</h2>
+    <h3>"Studenci Seniorom – Seniorzy Studentom"</h3>
+    <p>
+        Nasza flagowa konferencja naukowa, która zgromadziła przedstawicieli różnych pokoleń
+        w celu wymiany wiedzy i doświadczeń. Wydarzenie to stanowi doskonały przykład realizacji
+        naszej misji budowania mostów międzypokoleniowych.
+    </p>
+    <p>
+        Konferencja obejmowała prezentacje naukowe, panele dyskusyjne oraz warsztaty, w których
+        młodzi naukowcy mogli czerpać z doświadczenia seniorów, a seniorzy poznawać najnowsze
+        trendy w nauce i technologii.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Wernisaże i Wydarzenia Kulturalne</h2>
+    <h3>Seria wydarzeń z lat 2016-2017</h3>
+    <p>
+        W latach 2016-2017 zorganizowaliśmy serię wernisaży i wydarzeń kulturalnych, które
+        promowały sztukę i kulturę, jednocześnie wspierając lokalnych artystów i twórców.
+    </p>
+    <p>
+        Wydarzenia te cieszyły się dużym zainteresowaniem społeczności lokalnej i przyczyniły
+        się do wzbogacenia życia kulturalnego regionu.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Wyróżnienia i Dyplomy</h2>
+    <p>
+        Fundacja oraz jej prezes Wojciech Kałkusiński zostali uhonorowani licznymi dyplomami
+        i wyróżnieniami za działalność na rzecz kultury, nauki i społeczeństwa.
+    </p>
+    <p>
+        <em>[Szczegółowa lista wydarzeń i dyplomów - w trakcie kompletowania]</em>
+    </p>
+</div>
+
+<div class="card">
+    <h2>Publikacje Okresowe</h2>
+    <h3>Planowane wydanie: I półrocze 2026</h3>
+    <p>
+        Przygotowujemy pierwszą edycję naszej publikacji okresowej, która będzie zawierać
+        artykuły naukowe, analizy i raporty przygotowane przez naszych ekspertów studenckich
+        oraz współpracujących naukowców.
+    </p>
+    <p>
+        Publikacja będzie dostępna zarówno w formie drukowanej, jak i elektronicznej,
+        zapewniając szeroki dostęp do wartościowych treści naukowych.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Nadchodzące Wydarzenia</h2>
+    <p>
+        Śledź naszą stronę i media społecznościowe, aby być na bieżąco z planowanymi
+        wydarzeniami, konferencjami i projektami. Regularnie organizujemy nowe inicjatywy
+        wspierające rozwój nauki i kultury.
+    </p>
+</div>
+{% endblock %}
